@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Task } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { TaskItem } from "@/components/task-item";
 
 export function TaskManager() {
   // The list of tasks. Starts empty.
@@ -43,13 +44,17 @@ export function TaskManager() {
         <Button type="submit">Add</Button>
       </form>
 
-      <ul className="space-y-2">
-        {tasks.map((task) => (
-          <li key={task.id} className="rounded-md border px-4 py-2">
-            {task.title}
-          </li>
-        ))}
-      </ul>
+      {tasks.length === 0 ? (
+        <p className="text-center text-sm text-muted-foreground">
+          No tasks yet. Add your first one above.
+        </p>
+      ) : (
+        <ul className="space-y-2">
+          {tasks.map((task) => (
+            <TaskItem key={task.id} task={task} />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
