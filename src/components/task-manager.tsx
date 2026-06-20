@@ -33,6 +33,18 @@ export function TaskManager() {
     setTitle("");
   }
 
+  function toggleTask(id: string) {
+    setTasks((prev) =>
+      prev.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
+    );
+  }
+
+  function deleteTask(id: string) {
+    setTasks((prev) => prev.filter((task) => task.id !== id));
+  }
+
   return (
     <div className="space-y-6">
       <form onSubmit={handleAddTask} className="flex gap-2">
@@ -51,7 +63,12 @@ export function TaskManager() {
       ) : (
         <ul className="space-y-2">
           {tasks.map((task) => (
-            <TaskItem key={task.id} task={task} />
+            <TaskItem
+              key={task.id}
+              task={task}
+              onToggle={toggleTask}
+              onDelete={deleteTask}
+            />
           ))}
         </ul>
       )}
