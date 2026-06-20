@@ -17,9 +17,13 @@ export function TaskManager() {
   const [filter, setFilter] = useState<TaskFilter>("all");
 
   // Load saved tasks once, when the component first mounts (browser only).
+  // We intentionally read localStorage in an effect (not during render) so the
+  // server and the first client render match (no hydration mismatch). The extra
+  // render this causes is expected here, so we silence the lint rule on purpose.
   useEffect(() => {
     const stored = localStorage.getItem("tasks");
     if (stored) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is browser-only; loading after mount is the correct pattern
       setTasks(JSON.parse(stored) as Task[]);
     }
     setLoaded(true);
