@@ -1,3 +1,5 @@
+import { TaskManager } from "@/components/task-manager";
+
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-8 px-6 py-16">
@@ -8,7 +10,7 @@ export default function Home() {
         </p>
       </header>
 
-      {/* Тук стъпка по стъпка ще добавяме формата и списъка със задачи */}
+      <TaskManager />
     </main>
   );
 }
