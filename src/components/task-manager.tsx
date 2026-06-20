@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Task } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,24 @@ export function TaskManager() {
   const [tasks, setTasks] = useState<Task[]>([]);
   // The text currently typed in the input field.
   const [title, setTitle] = useState("");
+  // Whether we've already loaded saved tasks from localStorage.
+  const [loaded, setLoaded] = useState(false);
+
+  // Load saved tasks once, when the component first mounts (browser only).
+  useEffect(() => {
+    const stored = localStorage.getItem("tasks");
+    if (stored) {
+      setTasks(JSON.parse(stored) as Task[]);
+    }
+    setLoaded(true);
+  }, []);
+
+  // Save tasks whenever they change — but only after the initial load,
+  // so we don't overwrite saved data with the empty starting list.
+  useEffect(() => {
+    if (!loaded) return;
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks, loaded]);
 
   function handleAddTask(event: React.FormEvent<HTMLFormElement>) {
     // Stop the browser from reloading the page on submit.
