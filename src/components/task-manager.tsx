@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Task } from "@/lib/types";
+import type { Task, TaskFilter } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { TaskItem } from "@/components/task-item";
@@ -13,6 +13,8 @@ export function TaskManager() {
   const [title, setTitle] = useState("");
   // Whether we've already loaded saved tasks from localStorage.
   const [loaded, setLoaded] = useState(false);
+  // Which tasks the user currently wants to see.
+  const [filter, setFilter] = useState<TaskFilter>("all");
 
   // Load saved tasks once, when the component first mounts (browser only).
   useEffect(() => {
@@ -63,6 +65,21 @@ export function TaskManager() {
     setTasks((prev) => prev.filter((task) => task.id !== id));
   }
 
+  // Derived (computed) values — recalculated on every render from `tasks`.
+  const visibleTasks = tasks.filter((task) => {
+    if (filter === "active") return !task.completed;
+    if (filter === "completed") return task.completed;
+    return true; // "all"
+  });
+  const activeCount = tasks.filter((task) => !task.completed).length;
+
+  // The available filters, as data we can map over (no repetition).
+  const filters: { value: TaskFilter; label: string }[] = [
+    { value: "all", label: "All" },
+    { value: "active", label: "Active" },
+    { value: "completed", label: "Completed" },
+  ];
+
   return (
     <div className="space-y-6">
       <form onSubmit={handleAddTask} className="flex gap-2">
@@ -79,16 +96,42 @@ export function TaskManager() {
           No tasks yet. Add your first one above.
         </p>
       ) : (
-        <ul className="space-y-2">
-          {tasks.map((task) => (
-            <TaskItem
-              key={task.id}
-              task={task}
-              onToggle={toggleTask}
-              onDelete={deleteTask}
-            />
-          ))}
-        </ul>
+        <div className="space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex gap-2">
+              {filters.map((option) => (
+                <Button
+                  key={option.value}
+                  variant={filter === option.value ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setFilter(option.value)}
+                >
+                  {option.label}
+                </Button>
+              ))}
+            </div>
+            <span className="text-sm text-muted-foreground">
+              {activeCount} left
+            </span>
+          </div>
+
+          {visibleTasks.length === 0 ? (
+            <p className="text-center text-sm text-muted-foreground">
+              No {filter} tasks.
+            </p>
+          ) : (
+            <ul className="space-y-2">
+              {visibleTasks.map((task) => (
+                <TaskItem
+                  key={task.id}
+                  task={task}
+                  onToggle={toggleTask}
+                  onDelete={deleteTask}
+                />
+              ))}
+            </ul>
+          )}
+        </div>
       )}
     </div>
   );
