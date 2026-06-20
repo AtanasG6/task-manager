@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Manager
+
+A simple, clean task manager built while learning modern full-stack web development.
+Add tasks, mark them complete, delete them, and filter by status — with everything
+saved in your browser so your list survives a page refresh.
+
+## Screenshots
+
+All tasks, with a live count of remaining items:
+
+![Task Manager — all tasks](docs/screenshot-all.png)
+
+Filtered to completed tasks only:
+
+![Task Manager — completed filter](docs/screenshot-completed.png)
+
+## Features
+
+- Add tasks (with empty-input validation)
+- Mark tasks as complete (with strikethrough styling)
+- Delete tasks
+- Filter by All / Active / Completed, with a live count of remaining tasks
+- Automatic persistence via localStorage (tasks survive a refresh)
+- Accessible (label-linked checkboxes, ARIA labels)
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org/) (App Router)
+- [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/) components
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description                                   |
+| --------------- | --------------------------------------------- |
+| `npm run dev`   | Start the development server (with Turbopack) |
+| `npm run build` | Create an optimized production build          |
+| `npm run start` | Run the production build                       |
+| `npm run lint`  | Run ESLint                                     |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├─ app/
+│  ├─ layout.tsx         # Root layout (Server Component)
+│  └─ page.tsx           # Home page (Server Component)
+├─ components/
+│  ├─ task-manager.tsx   # Owns all state and logic (Client Component)
+│  ├─ task-item.tsx      # Presents a single task (receives props)
+│  └─ ui/                # shadcn/ui components
+└─ lib/
+   ├─ types.ts           # Data model (Task, TaskFilter)
+   └─ utils.ts           # cn() class-merging helper
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The architecture follows a common React pattern: one smart component
+(`TaskManager`) holds the state and logic, while presentational components
+(`TaskItem`) simply render the data passed to them via props.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is for learning purposes.
